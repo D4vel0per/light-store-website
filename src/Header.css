@@ -1,8 +1,12 @@
+@import url(
+    'https://fonts.googleapis.com/css2?family=Google+Sans:opsz@17..18&display=swap'
+);
+
 .header {
     width: 100%;
     height: 50px;
-    background-color: aquamarine;
-    justify-content: space-around;
+    background-color: rgb(94, 144, 173);
+    justify-content: space-between;
     align-items: center;
     display: flex;
 
@@ -11,5 +15,70 @@
         border-radius: 50%;
         width: 30px;
         height: 30px;
+    }
+
+    .switchContainer {
+        width: 20%;
+        height: 100%;
+        display: flex;
+    }
+
+    .searchBarContainer {
+        width: 50%;
+        height: 30px;
+        display: flex;
+
+        input,
+        button {
+            border: 0;
+        }
+
+        input {
+            width: 100%;
+            padding-left: 0.5rem;
+            font-family: "Google Sans", sans-serif;
+        }
+
+        button {
+            background-color: rgb(109, 163, 212);
+            font-family: "Google Sans", sans-serif;
+        }
+    }
+    
+    .settings-container {
+        width: 10%;
+        height: 100%;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        background-color: blueviolet;
+    }
+}
+
+.routesContainer {
+    width: 20%;
+    display: flex;
+    position: relative;
+    align-self: first baseline;
+    height: fit-content;
+    .routes {
+        display: flex;
+        flex-direction: column;
+        width: 90%;
+        height: 100%;
+        .route-button {
+            color: black;
+            padding: 0.5rem;
+            width: 100%;
+        }
+    }
+    .toggle {
+        background-color: rgb(134, 105, 66);
+        display: flex;
+        width: 10%;
+        button {
+            width: 100%;
+            text-align: center;
+        }
     }
 }
