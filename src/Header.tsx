@@ -1,12 +1,12 @@
-import { useState } from "react"
 import "./Header.css"
 
 import "./index.css"
+import { Link } from "react-router"
 
 export default function Header () {
     return (
         <div className="header">
-            <RouterSwitch />
+            <Routes />
             <SearchBar />
             <Settings />
         </div>
@@ -47,33 +47,18 @@ function ThemeSelector () {
     )
 }
 
-function RouterSwitch () {
-    const [showRoutes, toggleRoutes] = useState<boolean>(false)
-
-    return showRoutes ? <Routes toggleRoutes={toggleRoutes}/> : (
-        <div className="switchContainer">
-            <button onClick={() => toggleRoutes(true)}>+</button>
-        </div>
-    )
-}
-
-function Routes (props: { toggleRoutes: React.Dispatch<boolean> }) {
-    const routes = [
-        "products", "sellings", "transactions"
-    ]
+function Routes () {
     return (
         <div className="routesContainer">
-            <div className="routes">
-                { routes.map((e, i) => <Route name={e} key={i}/>) }
-            </div>
-            <div className="toggle">
-                <button onClick={() => props.toggleRoutes(false)}>-</button>
-            </div>
+            <Route name="products" path="/products"></Route>
+            <Route name="sellings" path="/sellings"></Route>
+            <Route name="billings" path="/billings"></Route>
         </div>
         
     )
 }
 
-function Route(props: { name: string }) {
-    return <button className="route-button">{props.name}</button>
+function Route(p: { name: string, path: string }) {
+    const { name, path } = p
+    return <Link to={path} className="route-button">{name}</Link>
 }

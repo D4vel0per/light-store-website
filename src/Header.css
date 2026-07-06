@@ -56,29 +56,14 @@
 }
 
 .routesContainer {
-    width: 20%;
+    width: 30%;
     display: flex;
-    position: relative;
-    align-self: first baseline;
-    height: fit-content;
-    .routes {
-        display: flex;
-        flex-direction: column;
-        width: 90%;
-        height: 100%;
-        .route-button {
-            color: black;
-            padding: 0.5rem;
-            width: 100%;
-        }
-    }
-    .toggle {
-        background-color: rgb(134, 105, 66);
-        display: flex;
-        width: 10%;
-        button {
-            width: 100%;
-            text-align: center;
-        }
+    height: 80%;
+    background-color: aquamarine;
+    .route-button {
+        color: black;
+        padding: 0.5rem;
+        width: 100%;
+        border-width: 0;
     }
 }
