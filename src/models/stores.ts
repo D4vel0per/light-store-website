@@ -4,7 +4,8 @@ export interface Address {
   country_code: string;
 }
 
-export interface CreateStore {
+export interface Store {
+  id: string;
   name: string;
   tax_doc: string;
   phone_number: string;

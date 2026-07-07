@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Link } from "react-router"
+import type { Store } from "./models/stores"
 
 function LogIn(props: { 
     setIsLoggedIn: React.Dispatch<boolean> 
@@ -37,36 +38,40 @@ export function Home() {
     return <div><Stores/></div>
 }
 
-interface StoreInfoType {
-    name: string
-    description: string
-    location: string
-    imgBase64: string
-    id: string
-}
-
 function Stores () {
-    const stores: StoreInfoType[] = [
+    const stores: Store[] = [
         {
+            id: "1",
             name: "Choza mis dos bendiciones",
-            description: "La choza que hice hace dos años en la avenida 15",
-            location: "avenida 15 delicias con avenida universidad",
-            imgBase64: "sakdskajbkjancabsinuaicnsaicuba",
-            id: "st1"
+            tax_doc: "J-12345678-9",
+            phone_number: "1234567890",
+            address: {
+                region: "region",
+                city: "city",
+                country_code: "VE"
+            }
         },
         {
+            id: "2",
             name: "Avenida empanada",
-            description: "El puestico de empanadas de mi prima",
-            location: "avenida 16 la guajira, antes de bomba caribe",
-            imgBase64: "sakdskajbkjancabsinuaicnsaicuba",
-            id: "st2"
+            tax_doc: "J-98765432-1",
+            phone_number: "0987654321",
+            address: {
+                region: "region",
+                city: "city",
+                country_code: "VE"
+            }
         },
         {
+            id: "3",
             name: "Ferretería la juana",
-            description: "La ferretería de mi papá",
-            location: "Avenida 15 Delicias con calle 72",
-            imgBase64: "sakdskajbkjancabsinuaicnsaicuba",
-            id: "st3"
+            tax_doc: "J-55555555-5",
+            phone_number: "5555555555",
+            address: {
+                region: "region",
+                city: "city",
+                country_code: "VE"
+            }
         }
     ]
 
@@ -79,17 +84,17 @@ function Stores () {
     )
 }
 
-function StoreView(p: { info: StoreInfoType }) {
+function StoreView(p: { info: Store }) {
     const { info } = p
     return (
         <div>
             <img alt="Store image" />
             <div>
                 <Link to={"/stores/" + info.id}>{info.name}</Link>
-                <p>{info.description}</p>
+                <p>Contact: {info.phone_number}</p>
             </div>
             <div>
-                <p><strong>Location:</strong> {info.location}</p>
+                <p><strong>Location:</strong> {info.address.region}, {info.address.city}</p>
             </div>
         </div>
     )

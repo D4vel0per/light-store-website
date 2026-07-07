@@ -10,21 +10,7 @@ import { TransactionsLayout } from './Transactions.tsx'
 import { BillingsLayout } from './Billings.tsx'
 import { StoreLayout } from './Store.tsx'
 
-interface ProductInfo {
-  name: string
-  description: string
-}
-
-interface StoreInfo {
-  name: string
-  location: string,
-  description: string
-  id: string
-  imageBase64: string
-  created_at: string
-  updated_at: string
-  products: ProductInfo[]
-}
+import type { Store } from './models/stores.ts'
 
 const router = createBrowserRouter([
   {
@@ -131,24 +117,21 @@ const router = createBrowserRouter([
         loader: async ({ params }) => {
           let storeId = params.storeId;
           const getStoreInfo = async (storeId: string) => {
-            return {
-              name: "name",
-              location: "string",
-              description: "string",
+            let info: Store = {
               id: storeId,
-              imageBase64: "string",
-              created_at: "string",
-              updated_at: "string",
-              products: [
-                {
-                  name: "string",
-                  description: "string"
-                }
-              ]
+              name: "store",
+              tax_doc: "J-12345678-9",
+              phone_number: "1234567890",
+              address: {
+                region: "region",
+                city: "city",
+                country_code: "VE"
+              }
             }
+            return info
           }
             
-          let storeInfo: StoreInfo | null = await getStoreInfo(storeId!)
+          let storeInfo: Store | null = await getStoreInfo(storeId!)
 
           return storeInfo || null
         },

@@ -1,4 +1,4 @@
-import { CURRENCIES } from "./stores";
+import type { CURRENCIES } from "./stores";
 
 export interface BaseDB {
   created_at: string;

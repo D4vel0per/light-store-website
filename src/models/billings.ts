@@ -1,5 +1,5 @@
-import { ProductDescriptor } from "./general";
-import { CURRENCIES } from "./stores";
+import type { ProductDescriptor } from "./general";
+import type { CURRENCIES } from "./stores";
 
 export interface BaseBilling {
   transaction_id: string;
