@@ -7,7 +7,7 @@ import HomeLayout from './Home.tsx'
 import { ProductList, ProductsLayout, ProductUniqueLayout } from './Products.tsx'
 import { SellingList, SellingsLayout, SellingUniqueLayout } from './Sellings.tsx'
 import { TransactionsLayout } from './Transactions.tsx'
-import { BillingsLayout } from './Billings.tsx'
+import { BillingList, BillingsLayout, BillingUniqueLayout } from './Billings.tsx'
 import { StoreLayout } from './Store.tsx'
 
 import type { Store } from './models/stores.ts'
@@ -90,16 +90,21 @@ const router = createBrowserRouter([
       {
         path:"billings",
         Component: BillingsLayout,
-        loader: async () => {
-          let billings = getAllBillings()
-
-          return billings
-        },
         children: [
           {
+            index: true, Component: BillingList,
+            loader: async () => {
+              let billings = getAllBillings()
+
+              return billings
+            }
+          },
+          {
             path: ":billingId",
+            Component: BillingUniqueLayout,
             loader: async ({ params }) => {
               let billingId = params.billingId;
+              console.log(getBillingInfo(billingId!))
               return getBillingInfo(billingId!)
             }
           }

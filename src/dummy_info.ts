@@ -5,6 +5,13 @@ import type { Snapshot } from "./models/snapshots";
 import type { Store } from "./models/stores";
 import type { Transaction } from "./models/transactions";
 
+const parseDate = (date: Date) => {
+    const year = date.getFullYear();
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
 const stores: Store[] = [
     {
         id: "1", 
@@ -42,8 +49,8 @@ const products: Product[] = [
         },
         code: "123456788",
         life_cicle: {
-            production: "17-07-2026", 
-            expiration: "28-07-2026"
+            production: parseDate(new Date(2025, 6, 17)), 
+            expiration: parseDate(new Date(2025, 6, 28))
         },
         quantity: 20,
         measurement: {
@@ -63,8 +70,8 @@ const products: Product[] = [
         },
         code: "123456789",
         life_cicle: {
-            production: "17-07-2026", 
-            expiration: "27-07-2026"
+            production: parseDate(new Date(2025, 6, 17)), 
+            expiration: parseDate(new Date(2025, 6, 27))
         },
         quantity: 20,
         measurement: {
@@ -87,7 +94,8 @@ const sellings: Selling[] = [
         }, 
         transaction_id: "1", 
         id: "1",
-        currency: "VES"
+        currency: "VES",
+        created_at: parseDate(new Date(2025, 11, 29, 15, 30, 29))
     },
     {
         total: 15, 
@@ -100,7 +108,8 @@ const sellings: Selling[] = [
         }, 
         transaction_id: "1", 
         id: "2",
-        currency: "VES"
+        currency: "VES",
+        created_at: parseDate(new Date(2025, 11, 29, 15, 30, 31))
     }
 ]
 
@@ -109,7 +118,9 @@ const billings: Billing[] = [
         total: 6000, 
         description: "General billing for the store stock", 
         transaction_id: "2", 
-        id: "1"
+        id: "1",
+        created_at: parseDate(new Date(2026, 2, 10, 8, 26, 12)),
+        currency: "VES"
     }
 ]
 
@@ -121,7 +132,7 @@ const snapshots: Snapshot[] = [
         product_id: "1",
         store_id: "1", 
         id: "1",
-        created_at: "2024-06-01T12:00:00Z"
+        created_at: parseDate(new Date(2024, 5, 1))
     },
     {
         production_cost: 3, 
@@ -130,7 +141,7 @@ const snapshots: Snapshot[] = [
         product_id: "2",
         store_id: "1", 
         id: "2",
-        created_at: "2024-06-01T12:00:00Z"
+        created_at: parseDate(new Date(2024, 5, 1))
     },
     {
         production_cost: 3, 
@@ -139,7 +150,7 @@ const snapshots: Snapshot[] = [
         product_id: "1",
         store_id: "1", 
         id: "3",
-        created_at: "2025-06-01T12:00:00Z"
+        created_at: parseDate(new Date(2025, 5, 1))
     }
 ]
 
@@ -149,14 +160,16 @@ const transactions: Transaction[] = [
         description: "Venta de mayonesa y ketchup", 
         currency: "VES", 
         store_id: "1", 
-        id: "1"
+        id: "1",
+        created_at: parseDate(new Date(2025, 11, 29, 15, 30, 40))
     },
     {
         balance: -6000, 
         description: "General billing for the store stock", 
         currency: "VES", 
         store_id: "1", 
-        id: "2"
+        id: "2",
+        created_at: parseDate(new Date(2026, 2, 10, 8, 26, 12))
     }
 ]
 

@@ -24,5 +24,5 @@ export interface Billing extends BaseBilling {
   total: number;
   description: string;
   product?: ProductDescriptor;
-  currency?: CURRENCIES;
+  currency: CURRENCIES;
 }

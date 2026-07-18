@@ -23,6 +23,6 @@ export interface PatchSelling {
 export interface Selling extends BaseSelling {
   total: number;
   description: string;
-  product: ProductDescriptor;
-  currency?: CURRENCIES;
+  product?: ProductDescriptor;
+  currency: CURRENCIES;
 }
