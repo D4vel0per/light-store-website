@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link, useLoaderData } from "react-router"
 import type { Store } from "./models/stores"
 
 function LogIn(props: { 
@@ -39,41 +39,7 @@ export function Home() {
 }
 
 function Stores () {
-    const stores: Store[] = [
-        {
-            id: "1",
-            name: "Choza mis dos bendiciones",
-            tax_doc: "J-12345678-9",
-            phone_number: "1234567890",
-            address: {
-                region: "region",
-                city: "city",
-                country_code: "VE"
-            }
-        },
-        {
-            id: "2",
-            name: "Avenida empanada",
-            tax_doc: "J-98765432-1",
-            phone_number: "0987654321",
-            address: {
-                region: "region",
-                city: "city",
-                country_code: "VE"
-            }
-        },
-        {
-            id: "3",
-            name: "Ferretería la juana",
-            tax_doc: "J-55555555-5",
-            phone_number: "5555555555",
-            address: {
-                region: "region",
-                city: "city",
-                country_code: "VE"
-            }
-        }
-    ]
+    const stores = useLoaderData<Store[]>()
 
     return (
         <div>

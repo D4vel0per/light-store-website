@@ -13,16 +13,16 @@ export interface Store {
 }
 
 export interface PatchStore {
-  name?: string | null;
-  tax_doc?: string | null;
-  phone_number?: string | null;
-  address?: Address | null;
+  name?: string;
+  tax_doc?: string;
+  phone_number?: string;
+  address?: Address;
 }
 
 export interface SearchStore {
-  name?: string | null;
-  tax_doc?: string | null;
-  phone_number?: string | null;
+  name?: string;
+  tax_doc?: string;
+  phone_number?: string;
 }
 
 export type CURRENCIES = "USD" | "VES";

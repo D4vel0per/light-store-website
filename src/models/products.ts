@@ -1,13 +1,14 @@
 export interface BaseProduct {
   store_id: string;
+  id: string;
 }
 
 export interface SearchProduct {
-  name?: string | null;
-  brand?: string | null;
-  description?: string | null;
-  code?: string | null;
-  tags?: string[] | null;
+  name?: string;
+  brand?: string;
+  description?: string;
+  code?: string;
+  tags?: string[];
 }
 
 export interface LifeCicle {
@@ -21,13 +22,25 @@ export interface Measurement {
 }
 
 export interface PatchProduct {
-  name?: string | null;
-  brand?: string | null;
-  description?: string | null;
-  descriptors?: Record<string, string> | null;
-  code?: string | null;
-  life_cicle?: LifeCicle | null;
-  quantity?: number | null;
-  measurement?: Measurement | null;
-  tags?: string[] | null;
+  name?: string;
+  brand?: string;
+  description?: string;
+  descriptors?: Record<string, string>;
+  code?: string;
+  life_cicle?: LifeCicle;
+  quantity?: number;
+  measurement?: Measurement;
+  tags?: string[];
+}
+
+export interface Product extends BaseProduct {
+  name: string;
+  brand: string;
+  description: string;
+  descriptors: Record<string, string>;
+  code: string;
+  life_cicle: LifeCicle;
+  quantity: number;
+  measurement: Measurement;
+  tags: string[];
 }

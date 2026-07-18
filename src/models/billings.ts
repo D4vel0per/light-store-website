@@ -1,20 +1,28 @@
-import type { ProductDescriptor } from "./general";
+import type { BaseDB, ProductDescriptor } from "./general";
 import type { CURRENCIES } from "./stores";
 
-export interface BaseBilling {
+export interface BaseBilling extends BaseDB {
   transaction_id: string;
+  id: string;
 }
 
 export interface PatchBilling {
-  total?: number | null;
-  description?: string | null;
-  product?: ProductDescriptor | null;
-  currency?: CURRENCIES | null;
+  total?: number;
+  description?: string;
+  product?: ProductDescriptor;
+  currency?: CURRENCIES;
 }
 
 export interface SearchBilling {
-  total?: number | null;
-  description?: string | null;
-  product_id?: string | null;
-  currency?: CURRENCIES | null;
+  total?: number;
+  description?: string;
+  product_id?: string;
+  currency?: CURRENCIES;
+}
+
+export interface Billing extends BaseBilling {
+  total: number;
+  description: string;
+  product?: ProductDescriptor;
+  currency?: CURRENCIES;
 }

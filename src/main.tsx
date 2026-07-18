@@ -4,13 +4,14 @@ import './index.css'
 import AppLayout from './App.tsx'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import HomeLayout from './Home.tsx'
-import { ProductsLayout } from './Products.tsx'
-import { SellingsLayout } from './Sellings.tsx'
+import { ProductList, ProductsLayout, ProductUniqueLayout } from './Products.tsx'
+import { SellingList, SellingsLayout, SellingUniqueLayout } from './Sellings.tsx'
 import { TransactionsLayout } from './Transactions.tsx'
 import { BillingsLayout } from './Billings.tsx'
 import { StoreLayout } from './Store.tsx'
 
 import type { Store } from './models/stores.ts'
+import { getProductInfo, getSellingInfo, getStoreInfo, getTransactionInfo, getBillingInfo, getAllProducts, getAllSellings, getAllTransactions, getAllBillings, getAllStores } from './dummy_info.ts'
 
 const router = createBrowserRouter([
   {
@@ -18,51 +19,53 @@ const router = createBrowserRouter([
     Component: AppLayout,
     children: [
       {
+        loader: async () => {
+        return getAllStores()
+        },
         index: true, Component: HomeLayout
       },
       {
         path:"products",
         Component: ProductsLayout,
-        loader: async () => {
-          const getProducts = async () => []
-
-          let Products = await getProducts()
-
-          return Products
-        },
         children: [
           {
-            path: ":ProductId",
+            loader: async () => {
+            let Products = getAllProducts()
+            return Products
+            },
+            index: true, Component: ProductList
+          },
+          {
+            path: ":productId",
+            Component: ProductUniqueLayout,
             loader: async ({ params }) => {
-              let ProductId = params.ProductId;
-              const getProductInfo = async (ProductId: string) => {
-                return {}
-              }
-              return await getProductInfo(ProductId!)
-            }
+              let productId = params.productId;
+              return getProductInfo(productId!)
+            },
           }
         ]
       },
       {
         path:"sellings",
         Component: SellingsLayout,
-        loader: async () => {
-          const getSellings = async () => []
-
-          let Sellings = await getSellings()
-
-          return Sellings
-        },
+        
         children: [
+          {
+            index: true, Component: SellingList,
+            loader: async () => {
+              let Sellings = getAllSellings()
+
+              return Sellings
+            },
+          },
           {
             path: ":SellingId",
             loader: async ({ params }) => {
               let SellingId = params.SellingId;
-              const getSellingInfo = async (SellingId: string) => {
-                return {}
-              }
-              return await getSellingInfo(SellingId!)
-            }
+
+              return getSellingInfo(SellingId!)
+            },
+            Component: SellingUniqueLayout
           }
         ]
       },
@@ -70,9 +73,7 @@ const router = createBrowserRouter([
         path:"transactions",
         Component: TransactionsLayout,
         loader: async () => {
-          const getTransactions = async () => []
-
-          let Transactions = await getTransactions()
+          let Transactions = getAllTransactions()
 
           return Transactions
         },
@@ -81,10 +82,7 @@ const router = createBrowserRouter([
             path: ":TransactionId",
             loader: async ({ params }) => {
               let TransactionId = params.TransactionId;
-              const getTransactionInfo = async (TransactionId: string) => {
-                return {}
-              }
-              return await getTransactionInfo(TransactionId!)
+              return getTransactionInfo(TransactionId!)
             }
           }
         ]
@@ -93,9 +91,7 @@ const router = createBrowserRouter([
         path:"billings",
         Component: BillingsLayout,
         loader: async () => {
-          const getBillings = async () => []
-
-          let billings = await getBillings()
+          let billings = getAllBillings()
 
           return billings
         },
@@ -104,10 +100,7 @@ const router = createBrowserRouter([
             path: ":billingId",
             loader: async ({ params }) => {
               let billingId = params.billingId;
-              const getBillingInfo = async (billingId: string) => {
-                return {}
-              }
-              return await getBillingInfo(billingId!)
+              return getBillingInfo(billingId!)
             }
           }
         ]
@@ -116,22 +109,9 @@ const router = createBrowserRouter([
         path:"stores/:storeId",
         loader: async ({ params }) => {
           let storeId = params.storeId;
-          const getStoreInfo = async (storeId: string) => {
-            let info: Store = {
-              id: storeId,
-              name: "store",
-              tax_doc: "J-12345678-9",
-              phone_number: "1234567890",
-              address: {
-                region: "region",
-                city: "city",
-                country_code: "VE"
-              }
-            }
-            return info
-          }
+          
             
-          let storeInfo: Store | null = await getStoreInfo(storeId!)
+          let storeInfo: Store | null = getStoreInfo(storeId!)
 
           return storeInfo || null
         },
